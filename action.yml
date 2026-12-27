@@ -95,7 +95,7 @@ runs:
     - name: Set up Go
       id: setup-go
       if: inputs.setup-toolchain == 'true' && steps.detect.outputs.language == 'go'
-      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
       with:
         go-version-file: ${{ inputs.working-directory }}/go.mod
         cache: true
@@ -109,7 +109,7 @@ runs:
     - name: Set up Node
       id: setup-node
       if: inputs.setup-toolchain == 'true' && steps.detect.outputs.language == 'node'
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: '22'
         cache: npm
@@ -118,7 +118,7 @@ runs:
     - name: Set up Python
       id: setup-python
       if: inputs.setup-toolchain == 'true' && steps.detect.outputs.language == 'python'
-      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: '3.12'
         cache: pip
@@ -134,7 +134,7 @@ runs:
       id: lint-go
       if: inputs.lint == 'true' && steps.detect.outputs.language == 'go'
       continue-on-error: true
-      uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+      uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
       with:
         working-directory: ${{ inputs.working-directory }}
         args: --timeout=5m
@@ -269,13 +269,13 @@ runs:
 
     - name: Initialize CodeQL
       if: inputs.security-scan == 'true'
-      uses: github/codeql-action/init@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+      uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
       with:
         languages: ${{ steps.sast-lang.outputs.codeql-language }}
 
     - name: Analyze with CodeQL
       if: inputs.security-scan == 'true'
-      uses: github/codeql-action/analyze@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+      uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
       with:
         output: sarif-results
         upload: never
